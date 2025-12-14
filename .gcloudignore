@@ -1,0 +1,17 @@
+.git
+.gitignore
+.DS_Store
+__pycache__
+*.pyc
+history_data/
+.streamlit/
+.venv/
+node_modules/
+imgs/
+src/
+output_*.png
+package*.json
+vite.config.js
+_config.yml
+index.html
+readme*.md
