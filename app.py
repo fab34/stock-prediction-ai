@@ -31,6 +31,47 @@ import plotly.graph_objects as go
 # 設定頁面配置
 st.set_page_config(page_title="AI 股票預測系統", layout="wide")
 
+# --- 簡易登入驗證 (Simple Authentication) ---
+def check_password():
+    """Returns `True` if the user had the correct password."""
+    # 預設密碼設定 (你可以修改這裡)
+    CORRECT_USER = "admin"
+    CORRECT_PASSWORD = "12345"
+
+    def password_entered():
+        """Checks whether a password entered by the user is correct."""
+        if st.session_state["username"] == CORRECT_USER and st.session_state["password"] == CORRECT_PASSWORD:
+            st.session_state["password_correct"] = True
+            # 不存儲密碼，刪除以策安全
+            del st.session_state["password"]
+            del st.session_state["username"]
+        else:
+            st.session_state["password_correct"] = False
+
+    if "password_correct" not in st.session_state:
+        # 尚未登入，顯示輸入框
+        st.markdown("### 🔐 請先登入系統")
+        st.text_input("帳號 (Username)", key="username")
+        st.text_input("密碼 (Password)", type="password", on_change=password_entered, key="password")
+        st.button("登入 Login", on_click=password_entered)
+        return False
+    
+    elif not st.session_state["password_correct"]:
+        # 密碼錯誤，允許重試
+        st.markdown("### 🔐 請先登入系統")
+        st.text_input("帳號 (Username)", key="username")
+        st.text_input("密碼 (Password)", type="password", on_change=password_entered, key="password")
+        st.error("😕 帳號或密碼錯誤")
+        st.button("登入 Login", on_click=password_entered)
+        return False
+    else:
+        # 登入成功
+        return True
+
+if not check_password():
+    st.stop()
+
+
 st.title("📈 AI 股票預測系統 (台灣股市)")
 st.markdown("使用機器學習 (Random Forest) 進行股價預測")
 
